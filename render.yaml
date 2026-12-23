@@ -2,7 +2,7 @@ services:
   - type: web
     name: tomato-ai-platform
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /health
     envVars:
       - key: TOMATO_API_KEY
@@ -10,10 +10,6 @@ services:
       - key: TOMATO_ADMIN_KEY
         generateValue: true
       - key: TOMATO_DB_PATH
-        value: /var/data/tomato.db
+        value: /tmp/tomato.db
       - key: TOMATO_DAILY_BUDGET_USD
         value: "25"
-    disk:
-      name: tomato-data
-      mountPath: /var/data
-      sizeGB: 1
