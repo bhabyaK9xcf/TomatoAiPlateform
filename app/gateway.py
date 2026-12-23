@@ -60,7 +60,7 @@ async def chat_completion(payload: dict, store, team="unknown"):
     messages = payload.get("messages") or []
     check_request(messages, settings.max_request_tokens)
     model = payload.get("model") or settings.default_model
-    cache_key = _cache_key({**payload, "model": model})
+    cache_key = _cache_key({**payload, "model": model, "_team": team})
     cached = _cache.get(cache_key)
     if cached and cached[0] > time.time():
         result = dict(cached[1])
